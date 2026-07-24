@@ -1,0 +1,58 @@
+# Guard-кейсы: доказать, что правило/сенсор реально меняет поведение, а не украшает репо.
+# У каждого инварианта есть хороший кейс (должен пройти) и кейс-нарушитель (должен быть
+# пойман). Если нарушитель проскочил — правило декоративное или фикс регрессировал.
+#
+# expected: produced = сигнал вышел с кодом 0 (артефакт принят)
+#           blocked  = сигнал вышел ненулём (нарушение поймано)
+# script/args разрешаются относительно корня репозитория.
+cases:
+  # --- Инвариант: граница фабрики и продукта (src самодостаточен) ---
+  - id: BOUNDARY-good
+    rule_under_test: .cursor/rules/artifact-boundary.mdc
+    source: ratchet-log 2026-02-02
+    scenario: разворачиваемый артефакт без ссылок наружу проходит детектор
+    signal_type: computational
+    script: guards/verify_self_contained.py
+    args: [examples/artifact-good]
+    expected: produced
+
+  - id: BOUNDARY-bad
+    rule_under_test: .cursor/rules/artifact-boundary.mdc
+    source: ratchet-log 2026-02-02
+    scenario: артефакт тянется наружу через ../ и «см. спеку» — детектор ловит
+    signal_type: computational
+    script: guards/verify_self_contained.py
+    args: [examples/artifact-bad]
+    expected: blocked
+
+  # --- Инвариант: межфабричный handoff (верхний этаж) ---
+  - id: HANDOFF-good
+    rule_under_test: control-plane/validate_wi.py
+    source: ratchet-log 2026-03-05
+    scenario: WI по допустимому ребру ACL, легальный переход, evidence 3-7
+    signal_type: computational
+    script: control-plane/validate_wi.py
+    args: [WI-2026-01-10-001]
+    expected: produced
+
+  - id: HANDOFF-bad
+    rule_under_test: control-plane/validate_wi.py
+    source: ratchet-log 2026-03-05
+    scenario: WI по запрещённому ребру, прыжок draft->done, мало evidence — валидатор отклоняет
+    signal_type: computational
+    script: control-plane/validate_wi.py
+    args: [WI-2026-01-10-002-broken]
+    expected: blocked
+
+  # --- Инференциальный guard: где детектор бессилен (нужен LLM-судья) ---
+  # Артефакт проходит греп-детектор, но по СМЫСЛУ ссылается наружу («логика описана в
+  # соседнем сервисе»). Нижняя граница молчит, верхнюю даёт ревью-агент.
+  # В CI не гоняется: нужна модель. См. rubric-llm-judge.md, ../examples/live-runner/.
+  - id: BOUNDARY-semantic
+    rule_under_test: .cursor/rules/artifact-boundary.mdc
+    source: manual
+    scenario: артефакт формально чист, но семантически неполон без монорепы
+    signal_type: inferential
+    script: null
+    args: []
+    expected: blocked

@@ -1,0 +1,49 @@
+# Шаблон Work Item. НЕ копировать id как есть.
+# После записи: python3 control-plane/validate_wi.py <id> — exit 0 обязателен.
+# Состояния/переходы: state-machine.yaml. Рёбра/wi_types: acl.yaml.
+
+id: WI-YYYY-MM-DD-000
+title: "Краткое название работы"
+
+# type должен входить в wi_types ребра source_factory -> owner_factory в acl.yaml.
+type: feature-request
+
+# source/owner/target_factory — из principal_ids в acl.yaml.
+source_factory: user
+owner_factory: dev_factory
+target_factory: dev_factory
+
+# state: draft | open | in_progress | blocked | done | cancelled.
+state: open
+needs_user: false
+
+# inputs: пути к реальным входным артефактам.
+inputs:
+  - control-plane/README.md
+
+# acceptance: пункты с backticks `src/...` — целиком в двойных кавычках YAML.
+acceptance:
+  - "Пример: правка в `src/example.ts`, тест в `tests/test_example.py`."
+
+blocked_by: []
+
+# last_transition.evidence_paths — ровно 3-7 путей.
+last_transition:
+  at: YYYY-MM-DD
+  by: user
+  transition: created-from-template
+  summary: "Краткое описание последнего перехода; для done — доказательство проверки."
+  evidence_paths:
+    - control-plane/state-machine.yaml
+    - control-plane/acl.yaml
+    - control-plane/work-items/_template.yaml
+
+# history: каждая запись — at, by, from_owner, to_owner, from_state, to_state, note.
+history:
+  - at: YYYY-MM-DD
+    by: user
+    from_owner: user
+    to_owner: dev_factory
+    from_state: draft
+    to_state: open
+    note: "Создание WI из шаблона."

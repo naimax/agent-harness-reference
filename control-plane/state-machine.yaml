@@ -1,0 +1,38 @@
+# Машина состояний Work Item — общая для всех фабрик.
+# Валидатор (validate_wi.py) проверяет каждый переход в history против transitions,
+# а guards — дополнительные инварианты, которые нельзя выразить одним графом состояний.
+version: 1
+states:
+  - draft
+  - open
+  - in_progress
+  - blocked
+  - done
+  - cancelled
+
+default_entry_state: draft
+
+transitions:
+  draft: [open, cancelled]
+  open: [in_progress, blocked, done, cancelled]
+  in_progress: [blocked, done, cancelled]
+  blocked: [open, in_progress, cancelled]
+  done: []          # терминальное состояние
+  cancelled: []     # терминальное состояние
+
+guards:
+  - name: acl_required_for_owner_change
+    rule: "Смена owner_factory допустима только если ребро разрешено в acl.yaml."
+  - name: evidence_required_for_transition
+    rule: "last_transition.evidence_paths обязан содержать 3-7 путей к реальным артефактам."
+  - name: blocked_requires_reason
+    rule: "state=blocked требует непустой blocked_by и needs_user: true."
+  - name: done_requires_verification
+    rule: "Переход в done требует непустой last_transition.summary с доказательством проверки."
+  - name: cross_fabric_handoff_requires_target
+    rule: "Межфабричный переход (from_owner != to_owner) требует target_factory."
+
+ownership_rules:
+  - "Control plane создаёт WI в состоянии draft или open."
+  - "Текущий owner_factory отвечает за продвижение state вперёд."
+  - "portfolio-founder и portfolio-focus — user-facing поверхности, а не исполнительные фабрики."

@@ -1,0 +1,85 @@
+# Control plane ACL — верхний этаж harness.
+# Регулирует ТОЛЬКО межфабричные переходы и пользовательские фасады.
+# Внутренний workflow фабрики (analyst -> architect -> ... -> reviewer) в ACL не моделируется.
+# default_policy: deny — любое ребро, которого здесь нет, запрещено.
+version: 1
+default_policy: deny
+
+principal_ids:
+  # Фабрики-исполнители: каждая владеет своим конвейером и субагентами.
+  factories:
+    - dev_factory
+    - marketing-fabric
+    - product-fabric
+    - design-fabric
+    - content-fabric
+    - estimation-factory
+    - commercial-contracts
+    - fabrica-ops
+  # Пользовательские поверхности: не исполняют работу, а инициируют/подтверждают.
+  surfaces:
+    - portfolio-founder
+    - portfolio-focus
+    - user
+
+edges:
+  # --- Пользователь -> фабрика: точки входа (intent router выбирает ребро) ---
+  - from: user
+    to: dev_factory
+    wi_types: [feature-request, defect, full-cycle]
+  - from: user
+    to: product-fabric
+    wi_types: [product-request, prioritization-request, release-request]
+  - from: user
+    to: design-fabric
+    wi_types: [design-brief, prototype-request]
+  - from: user
+    to: content-fabric
+    wi_types: [article-request, publish-request]
+  - from: user
+    to: marketing-fabric
+    wi_types: [campaign-request, distribution-request]
+  - from: user
+    to: estimation-factory
+    wi_types: [estimate-request, kp-request, tz-request]
+  - from: user
+    to: commercial-contracts
+    wi_types: [contract-request, appendix-request]
+  - from: user
+    to: fabrica-ops
+    wi_types: [sync-request, coordination-request, audit-request]
+  - from: user
+    to: portfolio-founder
+    wi_types: [strategy-request, idea-review]
+  - from: user
+    to: portfolio-focus
+    wi_types: [focus-review, progress-check]
+
+  # --- Межфабричные handoff: конвейер работы от фабрики к фабрике ---
+  - from: product-fabric
+    to: dev_factory
+    wi_types: [backlog-handoff, feature-handoff, discovery-handoff]
+  - from: design-fabric
+    to: dev_factory
+    wi_types: [design-handoff, prototype-handoff]
+  - from: content-fabric
+    to: marketing-fabric
+    wi_types: [distribution-handoff, launch-support]
+  - from: estimation-factory
+    to: commercial-contracts
+    wi_types: [contract-package-handoff, appendix-package-handoff]
+
+  # --- Эскалация наверх (к пользовательским поверхностям) ---
+  - from: marketing-fabric
+    to: portfolio-founder
+    wi_types: [decision-request, blocker-escalation]
+  - from: fabrica-ops
+    to: portfolio-founder
+    wi_types: [decision-request, overdue-escalation]
+  - from: fabrica-ops
+    to: portfolio-focus
+    wi_types: [focus-unblock, progress-summary]
+
+notes:
+  - "ACL — единственный источник истины для допустимости owner change."
+  - "Projection-файлы (сводки, дашборды) не могут менять owner/state без правки WI."

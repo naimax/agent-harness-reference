@@ -1,0 +1,27 @@
+name: harness
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Guards — eval harness
+        run: python3 guards/run_evals.py
+
+      - name: Guards — ручная демонстрация PASS/FAIL
+        run: |
+          python3 guards/verify_self_contained.py examples/artifact-good/
+          python3 guards/verify_self_contained.py examples/artifact-bad/ && exit 1 || true
+          python3 control-plane/validate_wi.py WI-2026-01-10-001
+          python3 control-plane/validate_wi.py WI-2026-01-10-002-broken && exit 1 || true

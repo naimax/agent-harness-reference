@@ -1,0 +1,13 @@
+---
+description: Гейт SDLC — следующая стадия только после APPROVED ревьюера (RULE-GATE-001)
+globs:
+alwaysApply: true
+---
+
+# SDLC-гейт
+
+Переход на стадию N+1 запрещён, пока ревьюер стадии N не вернул **APPROVED**.
+
+Вердикт фиксируй в `project/status/req-*.md` перед сменой стадии. Оркестратор не выставляет APPROVED сам.
+
+Eval: [`guards/cases.yaml`](../guards/cases.yaml).

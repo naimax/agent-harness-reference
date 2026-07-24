@@ -1,0 +1,41 @@
+# БИТАЯ фикстура (специально невалидна): validate_wi.py обязан её отклонить.
+# Нарушения:
+#   1) нет ACL-ребра design-fabric -> marketing-fabric;
+#   2) last_transition.evidence_paths содержит 1 путь (нужно 3-7);
+#   3) history: недопустимый переход draft -> done (draft ведёт только в open/cancelled).
+# Используется как guard-кейс в guards/cases.yaml: "валидатор действительно ловит нарушение".
+id: WI-2026-01-10-002
+title: "Битый handoff (нарушение ACL и evidence)"
+type: distribution-handoff
+
+source_factory: design-fabric
+owner_factory: marketing-fabric
+target_factory: marketing-fabric
+
+state: done
+needs_user: false
+
+inputs:
+  - control-plane/README.md
+
+acceptance:
+  - "Не должно приниматься валидатором."
+
+blocked_by: []
+
+last_transition:
+  at: 2026-01-10
+  by: design-fabric
+  transition: illegal-handoff
+  summary: ""
+  evidence_paths:
+    - control-plane/acl.yaml
+
+history:
+  - at: 2026-01-10
+    by: design-fabric
+    from_owner: design-fabric
+    to_owner: marketing-fabric
+    from_state: draft
+    to_state: done
+    note: "Недопустимо: прыжок draft->done и запрещённое ребро owner change."

@@ -1,0 +1,17 @@
+---
+description: Продуктовый src самодостаточен — без ссылок на docs/status вне project/src (RULE-ARTIFACT-BOUNDARY-001)
+globs: project/src/**
+alwaysApply: false
+---
+
+# Граница продукта
+
+Содержимое `project/src/**` должно работать после `rsync` папки на сервер **без** остального репозитория.
+
+Запрещено в `src/`: `../`, «см. спеку», `REQ-*`, `§N`.
+
+**Детектор (нижняя граница):** `python3 guards/verify_self_contained.py project/src/`
+
+**Верхняя граница:** ревью-агент — смысл разрешим без монорепы?
+
+Фикстуры: [`examples/artifact-good/`](../examples/artifact-good), [`examples/artifact-bad/`](../examples/artifact-bad).

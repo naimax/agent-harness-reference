@@ -1,0 +1,49 @@
+# ВАЛИДНАЯ фикстура: межфабричный handoff product-fabric -> dev_factory.
+# Демонстрирует "верхний этаж": работа переходит от одной фабрики к другой
+# только по разрешённому ребру ACL и с evidence_paths на каждом переходе.
+id: WI-2026-01-10-001
+title: "Handoff фичи логина из product-fabric в dev_factory"
+type: feature-handoff
+
+source_factory: product-fabric
+owner_factory: dev_factory
+target_factory: dev_factory
+
+state: in_progress
+needs_user: false
+
+inputs:
+  - control-plane/README.md
+  - project/status/req-demo-feature.md
+
+acceptance:
+  - "Спека фичи принята и стадия прошла гейт `.cursor/rules/sdlc-gate.mdc`."
+  - "Реализация проходит ревью code-reviewer и verifier."
+
+blocked_by: []
+
+last_transition:
+  at: 2026-01-10
+  by: dev_factory
+  transition: start-implementation
+  summary: "dev_factory принял handoff и начал реализацию; спека и план на месте."
+  evidence_paths:
+    - control-plane/work-items/WI-2026-01-10-001.yaml
+    - .cursor/agents/developer.md
+    - .cursor/rules/orchestrator.mdc
+
+history:
+  - at: 2026-01-10
+    by: product-fabric
+    from_owner: product-fabric
+    to_owner: dev_factory
+    from_state: draft
+    to_state: open
+    note: "product-fabric передал фичу в dev_factory по ребру feature-handoff."
+  - at: 2026-01-10
+    by: dev_factory
+    from_owner: dev_factory
+    to_owner: dev_factory
+    from_state: open
+    to_state: in_progress
+    note: "dev_factory взял в работу; оркестратор запустил стадии SDLC."
