@@ -1,6 +1,6 @@
 # Agent Harness Reference
 
-**Минимальный рабочий пример двухэтажного harness** — приложение к статье на Habr про harness engineering.
+**Минимальный рабочий пример двухэтажного harness** — приложение к статье [«Harness engineering: как за год собрать фабрику из десятка конвейеров»](https://habr.com/ru/articles/1062822/) на Хабре.
 
 Не фрагмент «для галочки», а репозиторий, который **клонируешь, открываешь в Cursor и проверяешь за 5 минут**.
 
@@ -11,7 +11,7 @@
 ## Как пользоваться
 
 ```bash
-git clone <url> agent-harness-reference && cd agent-harness-reference
+git clone https://github.com/naimax/agent-harness-reference.git && cd agent-harness-reference
 pip install -r requirements.txt
 python3 guards/run_evals.py    # 4 ok, 0 fail — guards работают
 ```
@@ -78,6 +78,14 @@ python3 control-plane/validate_wi.py WI-2026-01-10-002-broken         # 1
 | [`docs/architecture.md`](docs/architecture.md) | Два этажа, signal ≠ command |
 | [`AGENTS.md`](AGENTS.md) | Вход для coding-агентов |
 | [`control-plane/README.md`](control-plane/README.md) | WI, ACL, валидатор |
+
+## Статьи серии
+
+| Статья | Публикации |
+|--------|------------|
+| Harness engineering: как за год собрать фабрику из десятка конвейеров | [Хабр](https://habr.com/ru/articles/1062822/) |
+
+Репозиторий растёт вместе с серией: каждая следующая статья добавляет слой.
 
 ## Лицензия
 
