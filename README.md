@@ -90,38 +90,3 @@ python3 control-plane/validate_wi.py WI-2026-01-10-002-broken         # 1
 ## Лицензия
 
 MIT — [`LICENSE`](LICENSE).
-
-<!-- AVN-GUIDES:START -->
-## AI Vibe News — Свежие гайды по AI-кодингу (RU)
-
-Полная лента релизов, разборов и гайдов: [aivibenews.ru](https://aivibenews.ru) | Канал в MAX: [AI Vibe News](https://max.ru/channel_aivibenews?utm_source=github&utm_medium=readme)
-
-### OpenCode
-- [Файл AGENTS.md настраивает Codex CLI, Gemini CLI и opencode без копипаста инструкций](https://aivibenews.ru/articles/agents-md-nastroyka-primery-i-svyazka-so-skills)
-- [OpenCode AI: установка на Windows, macOS, Linux и модели](https://aivibenews.ru/articles/opencode-skachat-ustanovka-windows-macos-linux)
-- [OpenCode AI: установка на Windows, macOS, Linux и модели](https://aivibenews.ru/articles/opencode-ai-gayd-ustanovka-i-modeli)
-
-### Claude Code
-- [Настройка MCP Claude Code через claude mcp add и JSON-конфиг Claude Desktop](https://aivibenews.ru/articles/claude-mcp-podklyuchenie-add-i-otladka)
-- [Вайбкодер вакансии проверяют установкой Cursor CLI, Claude Code и Replit Agent](https://aivibenews.ru/articles/vaybkoder-vakansii-rabota-i-zarplaty-v-rf)
-- [Claude Opus 5.6 в Claude Code настраивают алиасом opus, а версию закрепляют полным ID](https://aivibenews.ru/articles/claude-opus-obzor-i-sravnenie-dlya-koda)
-
-### DeepSeek
-- [Cline Code ставят в VS Code, JetBrains и терминал через npm и Marketplace](https://aivibenews.ru/articles/cline-vs-code-ustanovka-api-i-svyazka-s-deepseek)
-- [DeepSeek Coder локально: что умеет, версии и запуск в Ollama](https://aivibenews.ru/articles/deepseek-coder-chto-umeet)
-- [DeepSeek V4 41 API I Besplatnyy Zapusk](https://aivibenews.ru/articles/deepseek-v4-41-api-i-besplatnyy-zapusk)
-
-### Cursor
-- [Вайбкодер вакансии проверяют установкой Cursor CLI, Claude Code и Replit Agent](https://aivibenews.ru/articles/vaybkoder-vakansii-rabota-i-zarplaty-v-rf)
-- [Cursor vs Claude Code: сравнение IDE и CLI и лучшие аналоги](https://aivibenews.ru/articles/cursor-vs-claude-code-sravnenie)
-- [Cursor MCP Podklyuchenie Gayd](https://aivibenews.ru/articles/cursor-mcp-podklyuchenie-gayd)
-
-### MCP
-- [Как создать ИИ-агента на Python с нуля, установить LangGraph, OpenAI Agents SDK и MCP Python SDK](https://aivibenews.ru/articles/kak-sozdat-ii-agenta-s-nulya)
-- [Гайд ai engineer по сборке агента на паттернах Anthropic, MCP и LangGraph](https://aivibenews.ru/articles/ai-engineer-kto-eto-stek-greydy-i-vakansii)
-- [Настройка MCP Claude Code через claude mcp add и JSON-конфиг Claude Desktop](https://aivibenews.ru/articles/claude-mcp-podklyuchenie-add-i-otladka)
-
-### n8n
-- [ИИ Agent Na n8n Avtomatizaciya](https://aivibenews.ru/articles/ii-agent-na-n8n-avtomatizaciya)
-
-<!-- AVN-GUIDES:END -->
